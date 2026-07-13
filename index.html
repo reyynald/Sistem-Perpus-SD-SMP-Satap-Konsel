@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sistem Peminjaman Buku Perpustakaan SD/SMP Satu Atap Konawe Selatan" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <title>Perpustakaan Satu Atap Konawe Selatan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-pending">
+  <section class="login-screen" id="loginScreen" aria-label="Login petugas perpustakaan">
+    <div class="login-decoration" aria-hidden="true">
+      <span class="edu-shape shape-book">📘</span>
+      <span class="edu-shape shape-cap">🎓</span>
+      <span class="edu-shape shape-star">✦</span>
+    </div>
+    <div class="login-card glass">
+      <div class="login-brand"><div class="brand-icon">📚</div><div><strong>Perpus Satu Atap</strong><span>Konawe Selatan</span></div></div>
+      <span class="login-badge">PORTAL PETUGAS</span>
+      <h1>Selamat datang kembali</h1>
+      <p>Masuk menggunakan akun resmi petugas perpustakaan.</p>
+      <div class="security-note"><span>🛡️</span><div><b>Login terlindungi</b><small>Sesi aman, validasi server, dan pembatasan akses.</small></div></div>
+      <form id="loginForm" class="login-form" autocomplete="on">
+        <label>Email petugas<input id="loginEmail" name="email" type="email" autocomplete="username" maxlength="254" placeholder="admin@sekolah.sch.id" required /></label>
+        <label>Kata sandi<div class="password-wrap"><input id="loginPassword" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="Minimal 8 karakter" required /><button type="button" id="togglePassword" aria-label="Tampilkan kata sandi">👁</button></div></label>
+        <div class="login-meta"><label class="remember"><input id="rememberSession" type="checkbox" checked /> Ingat sesi</label><button type="button" id="forgotPassword" class="link-btn">Lupa kata sandi?</button></div>
+        <button class="primary-btn login-submit" id="loginSubmit" type="submit"><span>Masuk ke Dashboard</span><i>→</i></button>
+        <p class="login-message" id="loginMessage" role="status" aria-live="polite"></p>
+      </form>
+      <small class="login-footer">Akses hanya untuk petugas yang telah diberi izin.</small>
+    </div>
+  </section>
+  <div class="animated-bg" aria-hidden="true">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+    <div class="grid-glow"></div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">📚</div>
+        <div>
+          <strong>Perpus Satu Atap</strong>
+          <span>Konawe Selatan</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" id="navMenu">
+        <button class="nav-item active" data-page="dashboard"><span>◫</span> Dashboard</button>
+        <button class="nav-item" data-page="books"><span>📘</span> Data Buku</button>
+        <button class="nav-item" data-page="members"><span>🎓</span> Data Anggota</button>
+        <button class="nav-item" data-page="loans"><span>🔄</span> Peminjaman</button>
+        <button class="nav-item" data-page="reports"><span>📊</span> Laporan</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-card">
+          <span>💡</span>
+          <div><strong>Literasi Hebat</strong><small>Membaca membuka dunia.</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar glass">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Buka menu">☰</button>
+          <div>
+            <p class="eyebrow">SISTEM INFORMASI PERPUSTAKAAN</p>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="clock" id="clock"></div>
+          <button class="icon-btn" id="themeBtn" aria-label="Ganti tema">☀️</button>
+          <button class="profile-chip" id="profileChip" type="button"><span class="avatar" id="userAvatar">A</span><span><b id="userName">Admin</b><small id="userRole">Petugas</small></span></button><button class="logout-btn" id="logoutBtn" type="button" title="Keluar dari aplikasi">Keluar</button>
+        </div>
+      </header>
+
+      <section class="page active" id="dashboardPage">
+        <div class="hero-card glass reveal">
+          <div>
+            <span class="badge">✨ Selamat datang kembali</span>
+            <h2>Kelola perpustakaan lebih mudah, cepat, dan menyenangkan.</h2>
+            <p>Pantau koleksi buku, anggota, serta aktivitas peminjaman dalam satu dashboard modern.</p>
+            <button class="primary-btn" data-go="loans">+ Catat Peminjaman</button>
+          </div>
+          <div class="hero-illustration" aria-hidden="true">
+            <div class="book-stack"><span>📕</span><span>📗</span><span>📘</span></div>
+            <div class="floating-star">✦</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card glass reveal"><div class="stat-icon blue">📚</div><div><span>Total Judul Buku</span><strong id="statBooks">0</strong><small>Koleksi terdaftar</small></div></article>
+          <article class="stat-card glass reveal"><div class="stat-icon green">🎓</div><div><span>Total Anggota</span><strong id="statMembers">0</strong><small>Siswa aktif</small></div></article>
+          <article class="stat-card glass reveal"><div class="stat-icon purple">🔄</div><div><span>Sedang Dipinjam</span><strong id="statBorrowed">0</strong><small>Belum dikembalikan</small></div></article>
+          <article class="stat-card glass reveal"><div class="stat-icon orange">⏰</div><div><span>Terlambat</span><strong id="statOverdue">0</strong><small>Perlu ditindaklanjuti</small></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel glass reveal">
+            <div class="panel-head"><div><span class="eyebrow">AKTIVITAS</span><h3>Peminjaman Terbaru</h3></div><button class="text-btn" data-go="loans">Lihat semua →</button></div>
+            <div class="activity-list" id="recentLoans"></div>
+          </article>
+          <article class="panel glass reveal">
+            <div class="panel-head"><div><span class="eyebrow">RINGKASAN</span><h3>Status Koleksi</h3></div></div>
+            <div class="donut-wrap">
+              <div class="donut" id="donut"><span id="availablePercent">0%</span></div>
+              <div class="legend">
+                <div><i class="dot available"></i><span>Tersedia</span><strong id="availableCount">0</strong></div>
+                <div><i class="dot borrowed"></i><span>Dipinjam</span><strong id="borrowedCount">0</strong></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="booksPage">
+        <div class="section-toolbar glass">
+          <div class="search-box">⌕ <input id="bookSearch" placeholder="Cari judul, penulis, atau kategori..." /></div>
+          <button class="primary-btn" id="addBookBtn">+ Tambah Buku</button>
+        </div>
+        <div class="table-card glass">
+          <div class="table-wrap"><table><thead><tr><th>Kode</th><th>Judul Buku</th><th>Kategori</th><th>Stok</th><th>Tersedia</th><th>Aksi</th></tr></thead><tbody id="booksTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="page" id="membersPage">
+        <div class="section-toolbar glass">
+          <div class="search-box">⌕ <input id="memberSearch" placeholder="Cari nama, NIS, atau kelas..." /></div>
+          <button class="primary-btn" id="addMemberBtn">+ Tambah Anggota</button>
+        </div>
+        <div class="table-card glass">
+          <div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Jenjang</th><th>Kelas</th><th>Kontak</th><th>Aksi</th></tr></thead><tbody id="membersTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="page" id="loansPage">
+        <div class="section-toolbar glass">
+          <div class="search-box">⌕ <input id="loanSearch" placeholder="Cari peminjam atau buku..." /></div>
+          <button class="primary-btn" id="addLoanBtn">+ Peminjaman Baru</button>
+        </div>
+        <div class="filter-row">
+          <button class="filter-chip active" data-filter="all">Semua</button>
+          <button class="filter-chip" data-filter="borrowed">Dipinjam</button>
+          <button class="filter-chip" data-filter="returned">Dikembalikan</button>
+          <button class="filter-chip" data-filter="overdue">Terlambat</button>
+        </div>
+        <div class="table-card glass">
+          <div class="table-wrap"><table><thead><tr><th>Peminjam</th><th>Buku</th><th>Tanggal Pinjam</th><th>Jatuh Tempo</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="loansTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="page" id="reportsPage">
+        <div class="report-grid">
+          <article class="panel glass reveal"><span class="eyebrow">LAPORAN SPREADSHEET</span><h3>Ekspor Excel Profesional</h3><p>Unduh laporan .xlsx siap pakai dengan judul, ringkasan, warna, border, filter, freeze header, lebar kolom, dan pengaturan cetak yang sudah rapi.</p><button class="primary-btn" id="exportExcelBtn">📊 Unduh Excel</button></article>
+          <article class="panel glass reveal"><span class="eyebrow">LAPORAN RESMI</span><h3>Ekspor PDF</h3><p>Buat laporan PDF siap cetak dengan header sekolah, statistik, tabel transaksi, nomor halaman, dan kolom tanda tangan.</p><button class="primary-btn" id="exportPdfBtn">📄 Unduh PDF</button></article>
+          <article class="panel glass reveal danger-panel"><span class="eyebrow">PENGATURAN</span><h3>Reset Data</h3><p>Menghapus semua perubahan dan mengembalikan data contoh awal.</p><button class="danger-btn" id="resetBtn">Reset Data</button></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="formModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card glass">
+      <div class="modal-head"><div><span class="eyebrow">FORMULIR</span><h3 id="modalTitle">Tambah Data</h3></div><button class="icon-btn" data-close>✕</button></div>
+      <form id="dynamicForm" class="form-grid"></form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
