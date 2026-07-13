@@ -14,6 +14,7 @@
   const rememberSession = document.getElementById('rememberSession');
   let failures = 0;
   let blockedUntil = 0;
+  let allowAuthRedirect = false;
 
   const hasValidUrl = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(config.url || '');
   const key = typeof config.anonKey === 'string' ? config.anonKey.trim() : '';
@@ -108,6 +109,7 @@
     const wait = Math.ceil((blockedUntil - Date.now()) / 1000);
     if (wait > 0) return setMessage(`Terlalu banyak percobaan. Tunggu ${wait} detik.`, 'error');
 
+    allowAuthRedirect = true;
     const email = emailInput.value.trim().toLowerCase();
     const password = passwordInput.value;
     if (password.length < 8) return setMessage('Kata sandi minimal 8 karakter.', 'error');
@@ -116,6 +118,7 @@
     setMessage('Memeriksa akun...', 'info');
     const { data, error } = await client.auth.signInWithPassword({ email, password });
     if (error) {
+      allowAuthRedirect = false;
       lockClientTemporarily();
       setBusy(false);
       passwordInput.value = '';
@@ -148,6 +151,7 @@
 
   logoutButton.addEventListener('click', async () => {
     logoutButton.disabled = true;
+    allowAuthRedirect = false;
     await client.auth.signOut({ scope: 'local' });
     logoutButton.disabled = false;
     showLogin();
@@ -155,8 +159,18 @@
   });
 
   client.auth.onAuthStateChange((event, session) => {
-    if (event === 'SIGNED_OUT') showLogin();
-    if ((event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') && session) showApp(session);
+    if (event === 'SIGNED_OUT' || event === 'USER_DELETED') {
+      allowAuthRedirect = false;
+      showLogin();
+      return;
+    }
+    if (!allowAuthRedirect && (event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED' || event === 'SIGNED_IN')) {
+      if (session) showLogin();
+      return;
+    }
+    if ((event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') && session) {
+      showApp(session);
+    }
   });
 
   (async () => {
@@ -164,7 +178,7 @@
       sessionStorage.removeItem('perpus_logout_on_close');
       await client.auth.signOut({ scope: 'local' });
     }
-    const { data } = await client.auth.getSession();
-    data.session ? await showApp(data.session) : showLogin();
+    allowAuthRedirect = false;
+    showLogin();
   })();
 })();
